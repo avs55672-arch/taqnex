@@ -1,8 +1,8 @@
 :root {
-  --section-space: 72px;
-  --content-gap: 24px;
-  --grid-gap: 24px;
-  --card-space: 24px;
+  --section-space: 48px;
+  --content-gap: 18px;
+  --grid-gap: 18px;
+  --card-space: 20px;
 }
 
 section.sec:not(.hero),
@@ -146,9 +146,27 @@ section.work .sec-h {
   height: 0;
 }
 
+.statement .scrub {
+  margin-top: 18px;
+}
+
+.statement .pillars,
+#about .team,
+#services .svl,
+#content .cc-g,
+#process .proc-g,
+#ad-proof .ad-proof-row,
+#reels .reel-row {
+  margin-top: var(--content-gap);
+}
+
 .foot {
   margin-block: 0;
   padding-top: var(--section-space);
+}
+
+.sv-mobile-break {
+  display: none;
 }
 
 main > section:not(.hero) a:active,
@@ -160,10 +178,10 @@ main > section:not(.hero) button:active,
 
 @media (max-width: 700px) {
   :root {
-    --section-space: 48px;
-    --content-gap: 20px;
-    --grid-gap: 16px;
-    --card-space: 18px;
+    --section-space: 32px;
+    --content-gap: 14px;
+    --grid-gap: 14px;
+    --card-space: 16px;
   }
 
   section.sec:not(.hero),
@@ -177,6 +195,15 @@ main > section:not(.hero) button:active,
 
   #about .pl {
     padding: var(--card-space) !important;
+  }
+
+  #services .sec-h h2#svh {
+    max-width: none;
+    font-size: clamp(1.125rem, 6.4vw, 1.6875rem);
+  }
+
+  .sv-mobile-break {
+    display: initial;
   }
 
   #services .sv:hover {
