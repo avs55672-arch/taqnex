@@ -13,9 +13,9 @@ import { SectionHead } from "../ui/section-head";
 import { Tabs } from "../ui/tabs";
 import { AdProofPanel } from "./ad-proof";
 
-const factSize = { metric: "text-xl text-brand", context: "truncate text-[15px] leading-7" };
+const factSize = { metric: "text-xl text-brand", context: "truncate text-[15px] leading-7 text-white" };
 
-const tints = ["bg-brand-50", "bg-brand-100"];
+const tints = ["bg-[#1d1d20]", "bg-[#222226]"];
 
 function CaseVisual({ study, index }: { study: CaseStudy; index: number }) {
   const [width, height] = study.coverSize;
@@ -26,12 +26,12 @@ function CaseVisual({ study, index }: { study: CaseStudy; index: number }) {
   return (
     <div className={`relative h-[280px] overflow-hidden rounded-[18px] md:h-[320px] ${tints[index % tints.length]}`}>
       <div className="absolute inset-x-4 top-4 flex items-center justify-between">
-        <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-brand">{study.category}</span>
-        <span className="text-xs text-ink/45 tabular-nums">{number}</span>
+        <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white ring-1 ring-white/10">{study.category}</span>
+        <span className="text-xs text-white/40 tabular-nums">{number}</span>
       </div>
       <div className="absolute inset-x-6 top-14 bottom-6 grid place-items-center">
         <div
-          className={`relative max-h-full max-w-full overflow-hidden rounded-xl bg-white shadow-[0_24px_50px_-24px_rgb(18_18_18/0.5)] transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:-translate-y-1.5 group-hover:scale-[1.03] ${frame}`}
+          className={`relative max-h-full max-w-full overflow-hidden rounded-xl bg-white shadow-[0_24px_50px_-20px_rgb(0_0_0/0.8)] transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:-translate-y-1.5 group-hover:scale-[1.03] ${frame}`}
         >
           <Image src={study.cover} alt="" width={width} height={height} sizes="360px" className="h-full w-full object-cover object-top" />
         </div>
@@ -46,23 +46,23 @@ function CaseCard({ study, index, onOpen }: { study: CaseStudy; index: number; o
 
   return (
     <li className="w-[300px] shrink-0 snap-start md:w-[380px]">
-      <button type="button" onClick={onOpen} className="group card-frame flex h-full w-full flex-col p-2 text-left transition-[box-shadow,border-color] duration-500 hover:border-brand/40 hover:shadow-[0_30px_60px_-36px_rgb(242_84_27/0.55)]" aria-label={`Open ${study.name} case study`}>
+      <button type="button" onClick={onOpen} className="group flex h-full w-full flex-col rounded-[24px] bg-ink p-2 text-left text-white ring-1 ring-white/5 transition-[box-shadow] duration-500 hover:shadow-[0_30px_60px_-30px_rgb(242_84_27/0.6)] hover:ring-brand/50" aria-label={`Open ${study.name} case study`}>
         <CaseVisual study={study} index={index} />
         <div className="flex flex-1 flex-col px-3 pt-5 pb-3">
           <div className="flex items-start justify-between gap-4">
             <div>
               <h3 className="font-display text-xl font-medium tracking-[-0.03em]">{study.name}</h3>
-              <p className="mt-1 text-[13px] text-ink-3">{where}</p>
+              <p className="mt-1 text-[13px] text-white/50">{where}</p>
             </div>
-            <span className="grid size-10 shrink-0 place-items-center rounded-full border border-line transition-colors duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-white">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full border border-white/15 transition-colors duration-300 group-hover:border-brand group-hover:bg-brand">
               <ArrowUpRight />
             </span>
           </div>
-          <dl className="mt-auto grid grid-cols-2 gap-4 border-t border-line pt-4">
+          <dl className="mt-auto grid grid-cols-2 gap-4 border-t border-white/10 pt-4">
             {stats.map((stat) => (
               <div key={stat.label} className="mt-1">
                 <dd className={`font-display font-medium tracking-[-0.03em] ${factSize[stat.kind]}`}>{stat.value}</dd>
-                <dt className="mt-0.5 text-xs leading-tight text-ink-3">{stat.label}</dt>
+                <dt className="mt-0.5 text-xs leading-tight text-white/45">{stat.label}</dt>
               </div>
             ))}
           </dl>
